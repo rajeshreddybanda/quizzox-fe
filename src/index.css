@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+    --color-bg: #0b0f1a;
+    --color-panel: #121a2f;
+    --color-neon-primary: #7c3aed;
+    --color-neon-secondary: #22d3ee;
+    --color-success: #22c55e;
+    --color-danger: #ef4444;
+    --color-gold: #facc15;
+
+    --font-display: 'Orbitron', sans-serif;
+    --font-sans: 'Rajdhani', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    background: var(--color-bg);
+    color: #fff;
+    font-family: var(--font-sans);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+.app-shell {
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    background: radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.18), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(34, 211, 238, 0.12), transparent 42%),
+        var(--color-bg);
+}
+
+.page-center {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+.page-wrap {
+    min-height: 100vh;
+    position: relative;
+    z-index: 10;
+}
+
+.arcade-grid {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+}
+
+.arcade-glow {
+    position: fixed;
+    width: 28rem;
+    height: 28rem;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.arcade-glow-top {
+    top: -12rem;
+    right: -10rem;
+    background: rgba(124, 58, 237, 0.45);
+}
+
+.arcade-glow-bottom {
+    bottom: -12rem;
+    left: -10rem;
+    background: rgba(34, 211, 238, 0.32);
+}
+
+.neon-card {
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: color-mix(in oklab, var(--color-panel) 90%, black);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.neon-input {
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    padding: 0.72rem 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.neon-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.neon-input:focus {
+    outline: none;
+    border-color: rgba(124, 58, 237, 0.8);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+.field-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: 600;
+}
+
+.neon-text {
+    text-shadow: 0 0 14px rgba(124, 58, 237, 0.75), 0 0 34px rgba(124, 58, 237, 0.35);
+}
+
+.shadow-neon {
+    box-shadow: 0 0 24px rgba(124, 58, 237, 0.35);
+}
+
+.shadow-cyan {
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.25);
+}
+
+.option-btn {
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0.95rem;
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem;
+    text-align: left;
+    transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.option-btn:enabled:hover {
+    transform: translateY(-1px);
+    border-color: rgba(34, 211, 238, 0.7);
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.14);
+}
+
+.option-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.option-label {
+    width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.07);
+    font-weight: 700;
+}
+
+.option-selected {
+    border-color: rgba(124, 58, 237, 0.8);
+    background: rgba(124, 58, 237, 0.22);
+}
+
+.option-correct {
+    border-color: rgba(34, 197, 94, 0.8);
+    background: rgba(34, 197, 94, 0.2);
+}
+
+.option-wrong {
+    border-color: rgba(239, 68, 68, 0.8);
+    background: rgba(239, 68, 68, 0.2);
+}
+
+.option-removed {
+    opacity: 0.25;
+    filter: grayscale(1);
+}
+
+.heartbeat {
+    animation: heartbeat 0.8s infinite;
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+    }
+
+    30% {
+        transform: scale(1.03);
+    }
+
+    60% {
+        transform: scale(0.98);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
